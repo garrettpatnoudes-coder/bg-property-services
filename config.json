@@ -4,14 +4,14 @@
   "phoneRaw": "6305518737",
   "email": "bgsnowoswego@gmail.com",
   "websiteUrl": "https://bgpropertyservices.vercel.app",
-  "webhookUrl": "",
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbxAgAGRxzh_KNcJ5nECrD1iArfA8SewWOjY4T2b2nZ4YhiLeFuFVx42F8_GuaBLoz9a/exec",
   "manualSnowOverride": null,
   "earlyBirdOpen": true,
   "stripeLinks": {
-    "enabled": false,
-    "standard_1_2": "",
-    "standard_3_4": "",
-    "standard_5_6": "",
+    "enabled": true,
+    "standard_1_2": "https://buy.stripe.com/9B628sbdg6wJ9jPdxU3F602",
+    "standard_3_4": "https://buy.stripe.com/dRmbJ22GKf3f3ZvctQ3F601",
+    "standard_5_6": "https://buy.stripe.com/cNi6oIftwdZb2VrdxU3F600",
     "generalPayLink": ""
   }
 }
