@@ -699,16 +699,16 @@
     }
     if (autoDepthDesc) {
       if (quote.snowDepthKey === 'blizzard') {
-        autoDepthDesc.textContent = 'Major 10"+ winter storm rate (+65% applied automatically)';
+        autoDepthDesc.textContent = 'Major 10"+ winter storm (+65% for deep snow clearing)';
       } else if (quote.snowDepthKey === 'heavy') {
-        autoDepthDesc.textContent = 'Heavy 6"–9" snowfall rate (+35% applied automatically)';
+        autoDepthDesc.textContent = 'Heavy 6"–9" snowfall (+35% for deeper clearing)';
       } else {
-        autoDepthDesc.textContent = 'Standard 2"–5" base rate (1.0×)';
+        autoDepthDesc.textContent = 'Standard 2"–5" snowfall — base all-inclusive rate';
       }
     }
 
     if (autoSlushBadge) {
-      autoSlushBadge.textContent = quote.wetSlush ? 'Wet Slush (+$15)' : 'Standard ($0)';
+      autoSlushBadge.textContent = quote.wetSlush ? 'Wet / Heavy (+$15)' : 'Normal Snow';
       const slushRow = autoSlushBadge.closest('.auto-condition-row');
       if (slushRow) {
         slushRow.classList.toggle('is-slush-active', quote.wetSlush);
@@ -718,10 +718,10 @@
       if (quote.wetSlush) {
         autoSlushDesc.textContent =
           state.wetSlushSuggestedTemp !== null
-            ? 'Heavy wet snow detected (' + state.wetSlushSuggestedTemp + '°F) — +$15 surcharge active'
-            : 'Heavy wet / slush snow active — +$15 surcharge applied';
+            ? 'Heavy wet snow around ' + state.wetSlushSuggestedTemp + '°F (+$15 for extra clearing time)'
+            : 'Heavy wet snow active (+$15 for extra clearing time)';
       } else {
-        autoSlushDesc.textContent = 'Normal dry/packed snow (no wet-slush surcharge)';
+        autoSlushDesc.textContent = 'Light/normal snow — no extra heavy-slush fee';
       }
     }
 
