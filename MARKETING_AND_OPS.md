@@ -112,25 +112,25 @@ Or feel free to save our local number and text us anytime: (630) 551-8737. Stay 
 **Send all messages below from your new local Google Voice number: `(630) 551-8737`.**  
 *Tip: Send one-to-one (never as a giant group text!) so client phone numbers stay private and replies come straight back to you.*
 
-### Text 1 — Season Launch + New 630 Number + Included Pet-Safe Salt
-Send 1–2 weeks before the first major storm to every past client:
+### Text 1 — Low-Key Check-In + New 630 Number
+Send before the next storm to past clients:
 
 ```text
-Hey [First Name], it's Garrett & Braden with B&G Property Services! Save this new local number — (630) 551-8737 (we're retiring our old 312 number). We upgraded to a commercial snow blower this season, pet-safe ice melt is now included automatically for free (or we skip it for new concrete), and you can check live pricing or book in 60 seconds at https://bgpropertyservices.vercel.app. Want us to keep you on our free Storm Priority List for first dibs this winter?
+Hey [First Name], it's Garrett & Braden from B&G! Just wanted to share our new local number so you have it saved — (630) 551-8737. We're back out clearing driveways this winter (pet-safe salt is included now too, or we can skip it if you have new concrete). Whenever snow hits, you can just text us here or book quick at https://bgpropertyservices.vercel.app — want me to keep you on our list for a heads-up before storms?
 ```
 
-### Text 2 — 4–5 Day Follow-Up (For Non-Responders)
+### Text 2 — Casual 4–5 Day Follow-Up (For Non-Responders)
 Send 4–5 days later ONLY to past clients who didn't reply to Text 1:
 
 ```text
-Hey [First Name], quick follow-up from Garrett & Braden at B&G Property Services! We're locking in our returning-client Storm Priority List before we open the rest of our slots on Facebook. No contract or commitment — just reply YES if you want first text notice before the first snowfall!
+Hey [First Name], just checking in — no rush at all, just wanted to see if you want us to text you before the next snow hits Oswego so you have first dibs on a spot. Just reply YES anytime! — Garrett
 ```
 
-### Text 3 — 24-Hour Storm Trigger (Priority List Blast)
+### Text 3 — 24-Hour Storm Check-In
 Send the afternoon/evening before any forecasted 2"+ Oswego snowfall:
 
 ```text
-Hey [First Name], B&G Property Services here — looks like snow is hitting Oswego tomorrow. Returning clients get first pick on our 1:30–5:00 PM Before-You-Get-Home route. Reply YES to lock in your driveway (same address) or pick your options in 60 seconds here: https://bgpropertyservices.vercel.app
+Hey [First Name], looks like snow is coming in tomorrow. Let me know if you want your driveway cleared (1:30–5:00 PM) — just reply YES for the same address or grab a spot here: https://bgpropertyservices.vercel.app
 ```
 
 ---
