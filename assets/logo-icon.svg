@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="bg-logo-icon-title">
+  <title id="bg-logo-icon-title">B&amp;G Property Services Monogram Icon</title>
+  <defs>
+    <radialGradient id="navyDepth" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#21385E"/>
+      <stop offset="58%" stop-color="#16243E"/>
+      <stop offset="100%" stop-color="#0D1628"/>
+    </radialGradient>
+  </defs>
+  <!-- Rich Navy Background -->
+  <rect width="512" height="512" fill="url(#navyDepth)"/>
+  <!-- Subtle Outer Architectural Ring (decorative frame outside inner safe zone) -->
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#60A5FA" stroke-opacity="0.16" stroke-width="2.5"/>
+  <!-- Centered Emblem + Monogram strictly inside r=175px (68%) circular safe zone -->
+  <g id="safe-zone-mark" transform="translate(0, 4)">
+    <!-- Roofline + Shield Emblem scaled 2.4x, centered horizontally at x=256 (y=96..223) -->
+    <g transform="translate(184, 84) scale(2.4)">
+      <path d="M30 5 L56 24.5 L52.4 29.3 L30 12.5 L7.6 29.3 L4 24.5 Z" fill="#FFFFFF"/>
+      <path d="M11 31 L16.5 26.875 L16.5 41 L30 51.125 L43.5 41 L43.5 26.875 L49 31 L49 43.75 L30 58 L11 43.75 Z" fill="#FFFFFF"/>
+      <path d="M30 18.25 L19.5 26.125 L19.5 32.125 L30 24.25 Z" fill="#93C5FD"/>
+      <path d="M30 18.25 L40.5 26.125 L40.5 32.125 L30 24.25 Z" fill="#60A5FA"/>
+      <path d="M30 30.5 L20.5 37.625 L30 44.75 Z" fill="#60A5FA"/>
+      <path d="M30 30.5 L39.5 37.625 L30 44.75 Z" fill="#3B82F6"/>
+    </g>
+    <!-- Bold White Monogram -->
+    <text x="256" y="328" text-anchor="middle" font-family="'Montserrat', 'Segoe UI', Arial, sans-serif" font-size="98" font-weight="800" letter-spacing="-2" fill="#FFFFFF">B&amp;G</text>
+    <!-- Crisp Glacier Blue Accent Bar -->
+    <rect x="184" y="349" width="144" height="6" rx="3" fill="#60A5FA"/>
+    <!-- Compact Location Tag -->
+    <text x="256" y="388" text-anchor="middle" font-family="'Montserrat', 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="4.2" fill="#CBD5E1">OSWEGO, IL</text>
+  </g>
+</svg>

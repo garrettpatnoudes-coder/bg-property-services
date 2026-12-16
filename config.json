@@ -1,0 +1,17 @@
+{
+  "businessName": "B&G Property Services",
+  "phoneDisplay": "(630) 551-8737",
+  "phoneRaw": "6305518737",
+  "email": "bgsnowoswego@gmail.com",
+  "websiteUrl": "https://bgpropertyservices.vercel.app",
+  "webhookUrl": "",
+  "manualSnowOverride": null,
+  "earlyBirdOpen": true,
+  "stripeLinks": {
+    "enabled": false,
+    "standard_1_2": "",
+    "standard_3_4": "",
+    "standard_5_6": "",
+    "generalPayLink": ""
+  }
+}

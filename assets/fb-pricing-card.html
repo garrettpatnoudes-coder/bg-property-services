@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B&amp;G Property Services — Facebook Pricing Card (1080×1080)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #16243E;
+      --navy-deep: #0E192D;
+      --slate: #334E68;
+      --glacier: #2563EB;
+      --glacier-light: #60A5FA;
+      --glacier-pale: #93C5FD;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --ice: #F1F5F9;
+      --white: #FFFFFF;
+      --charcoal: #1E293B;
+      --border: #CBD5E1;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #E2E8F0;
+      background-image: radial-gradient(circle at 50% 0%, #F1F5F9 0%, #D8E1EC 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--charcoal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 24px 44px;
+      gap: 18px;
+    }
+
+    /* Preview Toolbar (OUTSIDE the 1080x1080 export canvas) */
+    .preview-toolbar {
+      width: 1080px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .dim-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--ice);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate);
+    }
+
+    .toolbar-tip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--navy);
+    }
+
+    .export-frame-shell {
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+    }
+
+    /* EXACT 1080x1080px EXPORT CANVAS */
+    #pricing-card {
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--ice);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      isolation: isolate;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 1. Top Navy Header Bar */
+    .card-header {
+      position: relative;
+      height: 118px;
+      flex-shrink: 0;
+      background: linear-gradient(125deg, #0E192D 0%, #16243E 55%, #1E3459 100%);
+      border-bottom: 4px solid var(--glacier);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .header-motif {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .header-logo {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 245px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .service-area-badge {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      color: var(--white);
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .service-area-badge svg {
+      width: 17px;
+      height: 17px;
+      color: var(--glacier-light);
+      flex-shrink: 0;
+    }
+
+    /* 2. Main Body Area */
+    .card-body {
+      flex: 1;
+      padding: 36px 48px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Headline Section */
+    .headline-block {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--glacier);
+    }
+
+    .eyebrow-bar {
+      width: 22px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--glacier);
+    }
+
+    .main-headline {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+    }
+
+    .sub-headline {
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--slate);
+    }
+
+    .sub-headline strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* 3-Column Pricing Grid */
+    .pricing-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      position: relative;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .price-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      border-radius: 12px 12px 0 0;
+      background: var(--slate);
+    }
+
+    .price-card.featured {
+      border-color: var(--glacier);
+      border-width: 2.5px;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.14);
+    }
+
+    .price-card.featured::before {
+      background: var(--glacier);
+      height: 7px;
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--amber);
+      color: var(--white);
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.28);
+    }
+
+    .tier-name {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+      margin-top: 4px;
+    }
+
+    .tier-desc {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--slate);
+      margin-top: 3px;
+    }
+
+    .price-amount {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 72px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .price-card.featured .price-amount {
+      color: var(--glacier);
+    }
+
+    .price-amount .currency {
+      font-size: 36px;
+      font-weight: 800;
+      margin-top: 8px;
+      margin-right: 2px;
+    }
+
+    .snow-depth-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--ice);
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .price-card.featured .snow-depth-pill {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .tier-footnote {
+      margin-top: 14px;
+      padding-top: 12px;
+      width: 100%;
+      border-top: 1px solid #E2E8F0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    /* Highlighted Oversized / Satellite Quote Bar */
+    .oversized-bar {
+      background: var(--white);
+      border: 2px solid #F59E0B;
+      border-left: 8px solid var(--amber);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
+    }
+
+    .oversized-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .oversized-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .oversized-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .oversized-title {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .oversized-sub {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    .quote-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 9px;
+      background: var(--amber);
+      color: var(--white);
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* "Every Visit Automatically Includes" Strip */
+    .includes-panel {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .includes-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 11px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .includes-title {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .includes-title-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--glacier-light);
+      transform: rotate(45deg);
+    }
+
+    .includes-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--glacier-pale);
+      letter-spacing: 0.03em;
+    }
+
+    .includes-grid {
+      padding: 18px 22px 20px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .include-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--ice);
+      border: 1px solid #DCE4EE;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+
+    .include-item.span-3 {
+      grid-column: span 3;
+    }
+
+    .include-item.span-2 {
+      grid-column: span 2;
+    }
+
+    .check-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--glacier);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .check-badge svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* 3. Bold Navy Footer CTA Bar */
+    .card-footer {
+      position: relative;
+      height: 132px;
+      flex-shrink: 0;
+      background: linear-gradient(125deg, #0E192D 0%, #16243E 58%, #1E3459 100%);
+      border-top: 4px solid var(--glacier);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    .footer-motif {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .footer-cta-pill {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 17px 30px;
+      border-radius: 12px;
+      background: var(--glacier);
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .footer-cta-pill svg {
+      width: 28px;
+      height: 28px;
+      color: #DBEAFE;
+      flex-shrink: 0;
+    }
+
+    .footer-url-block {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .footer-url-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--glacier-pale);
+    }
+
+    .footer-url-value {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-toolbar">
+    <div class="toolbar-left">
+      <span>Facebook Feed Pricing Graphic</span>
+      <span class="dim-pill">1080 × 1080 px</span>
+    </div>
+    <span class="toolbar-tip">
+      <strong>Chrome DevTools Export:</strong> Inspect <code>#pricing-card</code> &rarr; <code>Ctrl/Cmd+Shift+P</code> &rarr; <strong>Capture node screenshot</strong>
+    </span>
+  </div>
+
+  <div class="export-frame-shell">
+    <div id="pricing-card" role="img" aria-label="B&G Property Services All-Inclusive Residential Snow Clearing Pricing Card">
+      <!-- Top Navy Header Bar -->
+      <header class="card-header">
+        <svg class="header-motif" viewBox="0 0 1080 118" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="880,118 1038,0 1080,0 1080,45 982,118" fill="#60A5FA" fill-opacity="0.10"/>
+          <polygon points="805,118 962,0 1004,0 847,118" fill="#93C5FD" fill-opacity="0.06"/>
+        </svg>
+
+        <!-- Inline White Logo (exact match to logo-white.svg) -->
+        <svg class="header-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="245" height="56" aria-label="B&G Property Services">
+          <g>
+            <path d="M30 5 L56 24.5 L52.4 29.3 L30 12.5 L7.6 29.3 L4 24.5 Z" fill="#FFFFFF"/>
+            <path d="M11 31 L16.5 26.875 L16.5 41 L30 51.125 L43.5 41 L43.5 26.875 L49 31 L49 43.75 L30 58 L11 43.75 Z" fill="#FFFFFF"/>
+            <path d="M30 18.25 L19.5 26.125 L19.5 32.125 L30 24.25 Z" fill="#93C5FD"/>
+            <path d="M30 18.25 L40.5 26.125 L40.5 32.125 L30 24.25 Z" fill="#60A5FA"/>
+            <path d="M30 30.5 L20.5 37.625 L30 44.75 Z" fill="#60A5FA"/>
+            <path d="M30 30.5 L39.5 37.625 L30 44.75 Z" fill="#3B82F6"/>
+          </g>
+          <g>
+            <text x="69" y="34" font-family="'Montserrat', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.6" fill="#FFFFFF">B&amp;G</text>
+            <rect x="70" y="39.5" width="38" height="2.5" rx="1.25" fill="#60A5FA"/>
+            <rect x="112" y="40.25" width="119" height="1" rx="0.5" fill="#CBD5E1" fill-opacity="0.35"/>
+            <text x="70" y="54.5" font-family="'Montserrat', 'Segoe UI', Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="2.35" fill="#CBD5E1">PROPERTY SERVICES</text>
+          </g>
+        </svg>
+
+        <div class="service-area-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Oswego &amp; 10-Mile Service Area</span>
+        </div>
+      </header>
+
+      <!-- Main Pricing & Inclusions Body -->
+      <main class="card-body">
+        <section class="headline-block">
+          <div class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span>Transparent Flat-Rate Winter Service</span>
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+          </div>
+          <h1 class="main-headline">All-Inclusive Residential Snow Clearing</h1>
+          <p class="sub-headline"><strong>No Surprise Salt Fees.</strong> Book in 60 Seconds.</p>
+        </section>
+
+        <section class="pricing-section" aria-label="Base Snow Clearing Rates">
+          <div class="pricing-grid">
+            <!-- Tier 1: 1-2 Car -->
+            <article class="price-card">
+              <h2 class="tier-name">1&ndash;2 Car</h2>
+              <p class="tier-desc">Standard Driveway</p>
+              <div class="price-amount"><span class="currency">$</span>50</div>
+              <span class="snow-depth-pill">2&Prime;&ndash;5&Prime; Snow</span>
+              <p class="tier-footnote">Driveway + walkways + salt</p>
+            </article>
+
+            <!-- Tier 2: 3-4 Car (Featured) -->
+            <article class="price-card featured">
+              <span class="popular-tag">Most Common</span>
+              <h2 class="tier-name">3&ndash;4 Car</h2>
+              <p class="tier-desc">Standard Driveway</p>
+              <div class="price-amount"><span class="currency">$</span>65</div>
+              <span class="snow-depth-pill">2&Prime;&ndash;5&Prime; Snow</span>
+              <p class="tier-footnote">Driveway + walkways + salt</p>
+            </article>
+
+            <!-- Tier 3: 5-6 Car -->
+            <article class="price-card">
+              <h2 class="tier-name">5&ndash;6 Car</h2>
+              <p class="tier-desc">Large Driveway</p>
+              <div class="price-amount"><span class="currency">$</span>85</div>
+              <span class="snow-depth-pill">2&Prime;&ndash;5&Prime; Snow</span>
+              <p class="tier-footnote">Driveway + walkways + salt</p>
+            </article>
+          </div>
+
+          <!-- Highlighted Oversized Bar -->
+          <div class="oversized-bar">
+            <div class="oversized-left">
+              <div class="oversized-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                  <line x1="9" y1="3" x2="9" y2="18"/>
+                  <line x1="15" y1="6" x2="15" y2="21"/>
+                </svg>
+              </div>
+              <div>
+                <div class="oversized-title">Oversized / 6+ Cars / Circular</div>
+                <div class="oversized-sub">Extra-wide, long, corner-lot, or multi-pad residential driveways</div>
+              </div>
+            </div>
+            <div class="quote-pill">Free 10-Minute Satellite Quote</div>
+          </div>
+        </section>
+
+        <!-- Every Visit Automatically Includes Strip -->
+        <section class="includes-panel" aria-label="Included with every visit">
+          <div class="includes-header">
+            <div class="includes-title">
+              <span class="includes-title-dot" aria-hidden="true"></span>
+              <span>Every Visit Automatically Includes</span>
+            </div>
+            <span class="includes-subtitle">Zero Hidden Add-Ons</span>
+          </div>
+          <div class="includes-grid">
+            <div class="include-item span-3">
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Bare-Pavement Commercial Snow Blowing</span>
+            </div>
+            <div class="include-item span-3">
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Front Walkway &amp; Porch Steps</span>
+            </div>
+            <div class="include-item span-2">
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Front Public Sidewalk</span>
+            </div>
+            <div class="include-item span-2">
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Pet-Safe Ice Melt Included</span>
+            </div>
+            <div class="include-item span-2">
+              <span class="check-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>Bare-Pavement Photo Proof</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bold Navy Footer CTA Bar -->
+      <footer class="card-footer">
+        <svg class="footer-motif" viewBox="0 0 1080 132" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="0,132 132,33 176,33 44,132" fill="#60A5FA" fill-opacity="0.08"/>
+          <polygon points="940,132 1080,27 1080,76 1005,132" fill="#60A5FA" fill-opacity="0.10"/>
+        </svg>
+
+        <div class="footer-cta-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Text <span data-phone-display>(630) 551-8737</span></span>
+        </div>
+
+        <div class="footer-url-block">
+          <span class="footer-url-label">Book Online in 60 Seconds</span>
+          <span class="footer-url-value" data-website-display>bgpropertyservices.vercel.app</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function cleanWebsiteUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        return url.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+      }
+
+      function applyConfig(cfg) {
+        if (!cfg || typeof cfg !== 'object') return;
+        if (cfg.phoneDisplay) {
+          document.querySelectorAll('[data-phone-display]').forEach(function (el) {
+            el.textContent = cfg.phoneDisplay;
+          });
+        }
+        var cleanUrl = cleanWebsiteUrl(cfg.websiteUrl);
+        if (cleanUrl) {
+          document.querySelectorAll('[data-website-display]').forEach(function (el) {
+            el.textContent = cleanUrl;
+          });
+        }
+      }
+
+      if (typeof fetch === 'function') {
+        fetch('../config.json', { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('Config load failed');
+            return res.json();
+          })
+          .then(applyConfig)
+          .catch(function () {
+            /* Inline defaults already rendered for offline/file:// preview */
+          });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B&amp;G Property Services — Facebook Cover (851×315)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #16243E;
+      --navy-deep: #0E192D;
+      --navy-light: #1F3559;
+      --slate: #334E68;
+      --glacier: #2563EB;
+      --glacier-light: #60A5FA;
+      --glacier-pale: #93C5FD;
+      --amber: #D97706;
+      --ice: #F1F5F9;
+      --white: #FFFFFF;
+      --charcoal: #1E293B;
+      --border: #CBD5E1;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #E2E8F0;
+      background-image: radial-gradient(circle at 50% 0%, #F1F5F9 0%, #DCE4EE 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--charcoal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 36px 24px 48px;
+      gap: 20px;
+    }
+
+    /* Preview Toolbar (OUTSIDE the 851x315 export canvas) */
+    .preview-toolbar {
+      width: 851px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .toolbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .dim-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--ice);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate);
+      letter-spacing: 0.02em;
+    }
+
+    .safe-zone-toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--ice);
+      color: var(--navy);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .safe-zone-toggle:hover {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+    }
+
+    .safe-zone-toggle[aria-pressed="true"] {
+      background: #FEF3C7;
+      border-color: var(--amber);
+      color: #92400E;
+    }
+
+    .toggle-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #94A3B8;
+      transition: background-color 0.15s ease;
+    }
+
+    .safe-zone-toggle[aria-pressed="true"] .toggle-dot {
+      background: var(--amber);
+    }
+
+    .export-frame-shell {
+      position: relative;
+      padding: 0;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      line-height: 0;
+      flex-shrink: 0;
+    }
+
+    /* EXACT 851x315px EXPORT CANVAS */
+    #fb-cover {
+      position: relative;
+      width: 851px;
+      height: 315px;
+      overflow: hidden;
+      background: linear-gradient(132deg, #0D1729 0%, #16243E 48%, #1E3459 100%);
+      color: var(--white);
+      line-height: 1.4;
+      isolation: isolate;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle Geometric Snow-Chevron Architectural Motif (Background Layer) */
+    .cover-motif {
+      position: absolute;
+      inset: 0;
+      width: 851px;
+      height: 315px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Crisp Architectural Accent Strips */
+    .cover-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 35%, #60A5FA 65%, #2563EB 100%);
+      z-index: 2;
+    }
+
+    .cover-bottom-accent {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(96, 165, 250, 0.28);
+      z-index: 2;
+    }
+
+    /* Centered Mobile-Safe Content Container (640x312px) */
+    .safe-zone-content {
+      position: relative;
+      z-index: 3;
+      width: 640px;
+      height: 312px;
+      margin: 1px 0 0 105px;
+      padding: 24px 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Row: Inline White Logo + Location Badge */
+    .cover-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cover-logo {
+      display: block;
+      width: 204px;
+      height: 47px;
+      flex-shrink: 0;
+    }
+
+    .area-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(147, 197, 253, 0.36);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #E2E8F0;
+      white-space: nowrap;
+    }
+
+    .area-badge svg {
+      width: 13px;
+      height: 13px;
+      color: var(--glacier-light);
+      flex-shrink: 0;
+    }
+
+    /* Center Messaging Block */
+    .cover-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cover-headline {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 26.5px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      max-width: 584px;
+    }
+
+    .cover-subline {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #CBD5E1;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+    }
+
+    .cover-subline .sep {
+      color: var(--glacier-light);
+      font-weight: 700;
+    }
+
+    /* Bottom CTA Row */
+    .cover-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 2px;
+    }
+
+    .cta-phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--glacier);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .cta-phone-pill svg {
+      width: 16px;
+      height: 16px;
+      color: #DBEAFE;
+      flex-shrink: 0;
+    }
+
+    .cta-url-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(203, 213, 225, 0.28);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #E2E8F0;
+      letter-spacing: 0.005em;
+      white-space: nowrap;
+    }
+
+    .cta-url-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--glacier-light);
+      flex-shrink: 0;
+    }
+
+    /* Optional Toggleable Mobile Safe Zone Guide Overlay */
+    .safe-zone-overlay {
+      position: absolute;
+      top: 1px;
+      left: 105px;
+      width: 640px;
+      height: 312px;
+      border: 2px dashed var(--amber);
+      background: rgba(217, 119, 6, 0.06);
+      pointer-events: none;
+      z-index: 10;
+      display: none;
+    }
+
+    #fb-cover.show-safe-zone .safe-zone-overlay {
+      display: block;
+    }
+
+    .safe-zone-label {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: var(--amber);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* Export Helper Tip (OUTSIDE the 851x315 export canvas) */
+    .export-tip {
+      width: 851px;
+      max-width: 100%;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--slate);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+    }
+
+    .export-tip strong {
+      color: var(--navy);
+    }
+
+    .export-tip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-toolbar">
+    <div class="toolbar-meta">
+      <span>Facebook Cover Export Preview</span>
+      <span class="dim-pill">851 × 315 px</span>
+    </div>
+    <button type="button" id="safeZoneBtn" class="safe-zone-toggle" aria-pressed="false">
+      <span class="toggle-dot" aria-hidden="true"></span>
+      <span>Show Mobile Safe Zone (640×312)</span>
+    </button>
+  </div>
+
+  <div class="export-frame-shell">
+    <div id="fb-cover" role="img" aria-label="B&G Property Services Facebook Cover — Fast, All-Inclusive Snow Clearing in Oswego & Surrounding Suburbs">
+      <!-- Subtle Architectural Snow-Chevron Motif -->
+      <svg class="cover-motif" viewBox="0 0 851 315" width="851" height="315" aria-hidden="true">
+        <defs>
+          <linearGradient id="wingLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#16243E" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="wingRight" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#2563EB" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <!-- Left Flank Subtle Architectural Chevron -->
+        <polygon points="-24,252 84,171 84,218 -24,299" fill="url(#wingLeft)"/>
+        <polygon points="-24,182 84,101 84,132 -24,213" fill="#60A5FA" fill-opacity="0.06"/>
+        <polygon points="84,0 105,0 0,79 0,63" fill="#93C5FD" fill-opacity="0.06"/>
+        <!-- Right Flank Bold Architectural Roof/Chevron Facets -->
+        <polygon points="712,315 851,211 851,275 798,315" fill="url(#wingRight)"/>
+        <polygon points="698,175 851,60 851,118 756,189" fill="#60A5FA" fill-opacity="0.09"/>
+        <polygon points="766,0 851,0 851,42 738,126 706,102" fill="#93C5FD" fill-opacity="0.07"/>
+        <!-- Crisp Right Diagonal Highlight Line -->
+        <line x1="726" y1="315" x2="851" y2="221" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="1.5"/>
+        <line x1="680" y1="315" x2="851" y2="187" stroke="#93C5FD" stroke-opacity="0.09" stroke-width="1"/>
+      </svg>
+
+      <div class="cover-top-accent" aria-hidden="true"></div>
+      <div class="cover-bottom-accent" aria-hidden="true"></div>
+
+      <!-- Mobile-Safe Content Container (640x312px centered inside 851x315px) -->
+      <div class="safe-zone-content">
+        <div class="cover-top-row">
+          <!-- Inline White Logo (exact match to logo-white.svg for 100% offline/file:// fidelity) -->
+          <svg class="cover-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="204" height="47" aria-label="B&G Property Services">
+            <g>
+              <path d="M30 5 L56 24.5 L52.4 29.3 L30 12.5 L7.6 29.3 L4 24.5 Z" fill="#FFFFFF"/>
+              <path d="M11 31 L16.5 26.875 L16.5 41 L30 51.125 L43.5 41 L43.5 26.875 L49 31 L49 43.75 L30 58 L11 43.75 Z" fill="#FFFFFF"/>
+              <path d="M30 18.25 L19.5 26.125 L19.5 32.125 L30 24.25 Z" fill="#93C5FD"/>
+              <path d="M30 18.25 L40.5 26.125 L40.5 32.125 L30 24.25 Z" fill="#60A5FA"/>
+              <path d="M30 30.5 L20.5 37.625 L30 44.75 Z" fill="#60A5FA"/>
+              <path d="M30 30.5 L39.5 37.625 L30 44.75 Z" fill="#3B82F6"/>
+            </g>
+            <g>
+              <text x="69" y="34" font-family="'Montserrat', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.6" fill="#FFFFFF">B&amp;G</text>
+              <rect x="70" y="39.5" width="38" height="2.5" rx="1.25" fill="#60A5FA"/>
+              <rect x="112" y="40.25" width="119" height="1" rx="0.5" fill="#CBD5E1" fill-opacity="0.35"/>
+              <text x="70" y="54.5" font-family="'Montserrat', 'Segoe UI', Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="2.35" fill="#CBD5E1">PROPERTY SERVICES</text>
+            </g>
+          </svg>
+
+          <div class="area-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Oswego &amp; 10-Mile Area</span>
+          </div>
+        </div>
+
+        <div class="cover-copy">
+          <h1 class="cover-headline">Fast, All-Inclusive Snow Clearing in Oswego &amp; Surrounding Suburbs</h1>
+          <p class="cover-subline">
+            <span>Commercial Snow Blowers</span>
+            <span class="sep" aria-hidden="true">&bull;</span>
+            <span>Pet-Safe Salt Included</span>
+            <span class="sep" aria-hidden="true">&bull;</span>
+            <span>Bare-Pavement Photo Proof</span>
+          </p>
+        </div>
+
+        <div class="cover-cta-row">
+          <div class="cta-phone-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>Text <span data-phone-display>(630) 551-8737</span></span>
+          </div>
+
+          <div class="cta-url-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span data-website-display>bgpropertyservices.vercel.app</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Safe Zone Overlay (Hidden by default) -->
+      <div class="safe-zone-overlay" aria-hidden="true">
+        <span class="safe-zone-label">640 × 312 Mobile Safe Zone</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="export-tip">
+    <strong>Chrome DevTools Export Tip:</strong> Turn off the Mobile Safe Zone guide, right-click inside the banner &rarr; <strong>Inspect</strong> &rarr; select <code>#fb-cover</code> &rarr; press <code>Ctrl+Shift+P</code> (Mac: <code>Cmd+Shift+P</code>) &rarr; run <strong>Capture node screenshot</strong> for an exact 851&times;315 PNG.
+  </p>
+
+  <script>
+    (function () {
+      var coverEl = document.getElementById('fb-cover');
+      var shellEl = document.querySelector('.export-frame-shell');
+      var toggleBtn = document.getElementById('safeZoneBtn');
+
+      function snapCoverToWholePixels() {
+        if (!shellEl || !coverEl) return;
+        shellEl.style.left = '0px';
+        shellEl.style.top = '0px';
+        var rect = coverEl.getBoundingClientRect();
+        var dx = Math.round(rect.left) - rect.left;
+        var dy = Math.round(rect.top) - rect.top;
+        if (Math.abs(dx) > 0.001) {
+          shellEl.style.left = dx + 'px';
+        }
+        if (Math.abs(dy) > 0.001) {
+          shellEl.style.top = dy + 'px';
+        }
+      }
+
+      snapCoverToWholePixels();
+      window.addEventListener('resize', snapCoverToWholePixels);
+      window.addEventListener('load', snapCoverToWholePixels);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(snapCoverToWholePixels);
+      }
+
+      if (toggleBtn && coverEl) {
+        toggleBtn.addEventListener('click', function () {
+          var isOn = coverEl.classList.toggle('show-safe-zone');
+          toggleBtn.setAttribute('aria-pressed', String(isOn));
+        });
+      }
+
+      function cleanWebsiteUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        return url.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+      }
+
+      function applyConfig(cfg) {
+        if (!cfg || typeof cfg !== 'object') return;
+        if (cfg.phoneDisplay) {
+          document.querySelectorAll('[data-phone-display]').forEach(function (el) {
+            el.textContent = cfg.phoneDisplay;
+          });
+        }
+        var cleanUrl = cleanWebsiteUrl(cfg.websiteUrl);
+        if (cleanUrl) {
+          document.querySelectorAll('[data-website-display]').forEach(function (el) {
+            el.textContent = cleanUrl;
+          });
+        }
+      }
+
+      if (typeof fetch === 'function') {
+        fetch('../config.json', { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('Config load failed');
+            return res.json();
+          })
+          .then(applyConfig)
+          .catch(function () {
+            /* Inline defaults already rendered for offline/file:// preview */
+          });
+      }
+    })();
+  </script>
+</body>
+</html>
